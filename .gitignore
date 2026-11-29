@@ -137,6 +137,9 @@ $RECYCLE.BIN/
 # Package managers
 # ==============================
 node_modules/
+*.tsbuildinfo
+node/
+llmrix-model-apps/llmrix-model-backend/src/main/resources/static/
 package-lock.json
 yarn.lock
 pnpm-lock.yaml

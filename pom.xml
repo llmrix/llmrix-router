@@ -6,7 +6,7 @@
 
     <groupId>com.llmrix.model</groupId>
     <artifactId>llmrix-router</artifactId>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <packaging>pom</packaging>
 
     <name>llmrix-router</name>
@@ -52,12 +52,13 @@
         <module>llmrix-model-open</module>
         <module>llmrix-model-router</module>
         <module>llmrix-model-client</module>
+        <module>llmrix-model-apps</module>
         <module>llmrix-model-examples</module>
     </modules>
 
     <properties>
         <!-- Unified project version for internal module dependency references -->
-        <llmrix-model.version>1.0.3</llmrix-model.version>
+        <llmrix-model.version>1.0.4</llmrix-model.version>
         <java.version>17</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -163,6 +164,11 @@
                 <artifactId>onnxruntime</artifactId>
                 <version>${onnxruntime.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.llmrix</groupId>
+                <artifactId>orion-status</artifactId>
+                <version>1.4.0</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -263,6 +269,9 @@
                         <publishingServerId>sonatype</publishingServerId>
                         <autoPublish>true</autoPublish>
                         <excludeArtifacts>
+                            <excludeArtifact>llmrix-model-apps</excludeArtifact>
+                            <excludeArtifact>llmrix-model-backend</excludeArtifact>
+                            <excludeArtifact>llmrix-model-frontend</excludeArtifact>
                             <excludeArtifact>llmrix-model-examples</excludeArtifact>
                             <excludeArtifact>llmrix-model-router-core-examples</excludeArtifact>
                             <excludeArtifact>llmrix-model-router-integrations-examples</excludeArtifact>
