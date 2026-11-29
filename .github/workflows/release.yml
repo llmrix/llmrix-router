@@ -58,7 +58,7 @@ jobs:
           if [ -f "$CHANGELOG_FILE" ]; then
             # Use awk to extract content between the version header and the next version header
             CHANGELOG_CONTENT=$(awk -v ver="[$VERSION]" '
-              $0 ~ "^## " ver {found=1; next}
+              $1 == "##" && $2 == ver {found=1; next}
               found && /^## / {exit}
               found {print}
             ' "$CHANGELOG_FILE" | sed '/^[[:space:]]*$/d')

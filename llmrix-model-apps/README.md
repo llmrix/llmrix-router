@@ -9,7 +9,7 @@ From the repository root, build both modules. The backend JAR includes the compi
 
 ```sh
 mvn -pl llmrix-model-apps/llmrix-model-frontend,llmrix-model-apps/llmrix-model-backend -am clean package
-java -jar llmrix-model-apps/llmrix-model-backend/target/llmrix-model-backend-1.0.3-exec.jar
+java -jar llmrix-model-apps/llmrix-model-backend/target/llmrix-model-backend-1.0.4-exec.jar
 ```
 
 Before starting the backend, set `LLMRIX_CONSOLE_ADMIN_PASSWORD` through your environment or deployment secret store. Then open the console at `http://localhost:8080` and sign in as `llmrix`. Supply any model provider credentials through external Spring Boot configuration before making model requests.
