@@ -1,0 +1,174 @@
+llmrix:
+  model:
+    router:
+      decision:
+        enabled: ${JEV_ENABLED:false}
+        provider: jev
+        base-url: ${JEV_BASE_URL:https://api.typesafe.ai}
+        routes: [general, reasoning]
+        timeout: 2s
+        min-confidence: 0.70
+        failure-mode: fallback
+      default-route: general
+      routes:
+        general:
+          strategy: balanced
+          quota:
+            requests-per-minute: 6000
+            tokens-per-minute: 1000000
+          models:
+            - integration: openrouter
+              model: openrouter/free
+            - integration: openrouter
+              model: minimax/minimax-m3:free
+            - integration: openrouter
+              model: google/gemma-4-31b-it:free
+            - integration: openrouter
+              model: z-ai/glm-5.2:free
+            - integration: openrouter
+              model: liquid/lfm-2.5-2.6b:free
+        reasoning:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: nvidia/nemotron-3-super-120b-a12b:free
+            - integration: openrouter
+              model: minimax/minimax-m2.7:free
+            - integration: openrouter
+              model: z-ai/glm-5.2:free
+        code:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: cohere/north-mini-code:free
+            - integration: openrouter
+              model: z-ai/glm-5.2:free
+            - integration: openrouter
+              model: nvidia/nemotron-3-super-120b-a12b:free
+        vision:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: google/gemma-4-31b-it:free
+            - integration: openrouter
+              model: google/gemma-4-26b-a4b-it:free
+            - integration: openrouter
+              model: minimax/minimax-m3:free
+            - integration: openrouter
+              model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+        multimodal:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: thinkingmachines/inkling:free
+            - integration: openrouter
+              model: thinkingmachines/inkling-small:free
+            - integration: openrouter
+              model: google/gemma-4-31b-it:free
+            - integration: openrouter
+              model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+        long-context:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: nvidia/nemotron-3-super-120b-a12b:free
+        embeddings:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: liquid/lfm-2.5-embedding-350m:free
+            - integration: openrouter
+              model: nvidia/llama-nemotron-embed-vl-1b-v2:free
+        rerank:
+          strategy: balanced
+          models:
+            - integration: openrouter
+              model: nvidia/llama-nemotron-rerank-vl-1b-v2:free
+            - integration: openrouter
+              model: qwen/qwen3-reranker-8b
+      execution:
+        timeout: 60s
+        max-retries: 1
+      state:
+        mode: local
+        local:
+          max-quota-partitions: 10000
+          quota-idle-timeout: 2m
+      integrations:
+        openrouter:
+          provider: openrouter
+          base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+          models:
+            - name: openrouter/free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              input-modalities: [ vision ]
+              metadata:
+                routing-tags: general
+            - name: minimax/minimax-m3:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              input-modalities: [ vision, video ]
+              metadata:
+                routing-tags: general
+            - name: google/gemma-4-31b-it:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              input-modalities: [ vision, video ]
+              metadata:
+                routing-tags: general
+            - name: google/gemma-4-26b-a4b-it:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              input-modalities: [ vision, video ]
+            - name: z-ai/glm-5.2:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              traits: [ code, reasoning ]
+              metadata:
+                routing-tags: general,reasoning,code
+            - name: nvidia/nemotron-3-super-120b-a12b:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              traits: [ reasoning, long-context ]
+              metadata:
+                routing-tags: reasoning
+            - name: minimax/minimax-m2.7:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              traits: [ reasoning ]
+              metadata:
+                routing-tags: reasoning
+            - name: cohere/north-mini-code:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              traits: [ code ]
+              metadata:
+                routing-tags: code
+            - name: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+              operations: [ chat ]
+              features: [ streaming, tools ]
+              input-modalities: [ vision, video, audio ]
+              traits: [ reasoning ]
+            - name: thinkingmachines/inkling:free
+              operations: [ chat ]
+              input-modalities: [ vision ]
+            - name: thinkingmachines/inkling-small:free
+              operations: [ chat ]
+              input-modalities: [ vision ]
+            - name: liquid/lfm-2.5-2.6b:free
+              operations: [ chat ]
+            - name: liquid/lfm-2.5-embedding-350m:free
+              operations: [ embeddings ]
+            - name: nvidia/nemotron-3-embed-1b:free
+              operations: [ embeddings ]
+            - name: nvidia/llama-nemotron-embed-vl-1b-v2:free
+              operations: [ embeddings ]
+            - name: nvidia/llama-nemotron-rerank-vl-1b-v2:free
+              operations: [ rerank ]
+            - name: qwen/qwen3-reranker-8b
+              operations: [ rerank ]
+      http:
+        enabled: true
+        auth:
+          mode: api-key
